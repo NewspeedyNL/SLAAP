@@ -1,0 +1,16 @@
+{
+  "name": "Slaap",
+  "short_name": "Slaap",
+  "description": "Samen Leuke Avond Activiteiten Pret: elke avond een rustige activiteit voor het slapengaan",
+  "lang": "nl",
+  "id": "/app.html",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F4EF",
+  "theme_color": "#1F2A4D",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
