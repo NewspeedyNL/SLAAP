@@ -2,7 +2,8 @@ import { CATS, CARDS } from "./cards.js";
 import { gewichten, verwerkFeedback } from "./engine.js";
 import { DB, kvGet, kvSet } from "./store.js";
 import { VRAGEN, volgende, voortgang, kindFout, profiel as maakProfiel } from "./vragenlijst.js";
-import { STYLE, TIJDEN, DEFAULT_CTX, leeftijd, kiesKaart, dekking, recenteNrs, SCORES, soortStats, favorieten, validBackup } from "./logic.js";
+import { STYLE, TIJDEN, DEFAULT_CTX, leeftijd, kiesKaart, dekking, recenteNrs, SCORES, soortStats, favorieten, validBackup, backupNodig } from "./logic.js";
+import { UITLEG } from "./uitleg.js";
 
 // ---------- helpers ----------
 const $ = (s) => document.querySelector(s);
@@ -20,7 +21,7 @@ let bezig = false;
 const eenmalig = async (fn) => { if (bezig) return; bezig = true; try { await fn(); } finally { bezig = false; } };
 
 function shell(html, { title = "Slaap", sub = "samen leuke avondactiviteiten pret", nav = true } = {}) {
-  $("#app").innerHTML = `<header class="top"><span class="spark" style="top:16px;right:38px">☾</span><span class="spark" style="top:46px;right:86px;font-size:9px">✦</span>
+  $("#app").innerHTML = `<header class="top"><img class="hlogo" src="icons/logo.svg" alt="">
     <h1>${esc(title)}</h1><p>${esc(sub)}</p></header><main class="fade">${html}</main>
     ${nav ? `<nav class="bottom">${[["vanavond", "🌙", "Vanavond"], ["logboek", "📔", "Logboek"], ["kids", "🧒", "Kinderen"], ["meer", "⋯", "Meer"]]
       .map(([k, i, l]) => `<button data-tab="${k}" class="${tab === k ? "on" : ""}"><span>${i}</span>${l}</button>`).join("")}</nav>` : ""}`;
@@ -79,16 +80,18 @@ function screenVraag(a, lijst, hist = []) {
 // ---------- vanavond ----------
 async function screenVanavond() {
   const p = await getProfiel(); if (!p) return screenWelkom();
+  const banners = await bannersHtml();
   const ks = kids(p);
   const ctx = { ...DEFAULT_CTX, tijd: p.tijd, ...(await kvGet("ctx", {})) };
   ctx.kids = ctx.kids.filter((id) => ks.some((k) => k.id === id));
   if (!ctx.kids.length) ctx.kids = ks.map((k) => k.id);
   const render = () => {
-    shell(`<div class="panel"><b>Wie doet er mee?</b><div class="opts">${ks.map((k) => `<button data-kid="${k.id}" class="${ctx.kids.includes(k.id) ? "on" : ""}">${esc(k.naam)} (${k.lft})</button>`).join("")}</div></div>
+    shell(`${banners}<div class="panel"><b>Wie doet er mee?</b><div class="opts">${ks.map((k) => `<button data-kid="${k.id}" class="${ctx.kids.includes(k.id) ? "on" : ""}">${esc(k.naam)} (${k.lft})</button>`).join("")}</div></div>
       <div class="panel"><b>Hoeveel tijd?</b><div class="opts">${TIJDEN.map(([v, l]) => `<button data-t="${v}" class="${ctx.tijd === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
       <div class="panel"><b>Waar hebben jullie zin in?</b><div class="opts"><button data-s="*" class="${ctx.soort === "*" ? "on" : ""}">Verras ons</button>
         ${CATS.map((c) => `<button data-s="${c.id}" class="${ctx.soort === c.id ? "on" : ""}">${STYLE[c.id].icoon} ${esc(c.naam)}</button>`).join("")}</div></div>
       <button class="btn gold" id="trek">☾ Trek een kaart</button>`, { sub: `${new Date().toLocaleDateString("nl-NL", { weekday: "long" })}avond` });
+    bindBanners();
     $$("[data-kid]").forEach((b) => (b.onclick = () => { const id = b.dataset.kid; ctx.kids = ctx.kids.includes(id) ? ctx.kids.filter((x) => x !== id) : [...ctx.kids, id]; render(); }));
     $$("[data-t]").forEach((b) => (b.onclick = () => { ctx.tijd = +b.dataset.t; render(); }));
     $$("[data-s]").forEach((b) => (b.onclick = () => { ctx.soort = b.dataset.s; render(); }));
@@ -150,6 +153,22 @@ function screenFeedback(c, mee) {
   render();
 }
 
+// ---------- uitleg en herinneringen ----------
+function screenUitleg() {
+  shell(UITLEG.map((s, i) => `<details class="panel"${i === 0 ? " open" : ""}><summary>${s.titel}</summary>${s.html}</details>`).join("") +
+    `<button class="btn gold" id="uitleg-ok">Begrepen</button>`, { title: "Uitleg", sub: "zo werkt het", nav: false });
+  $("#uitleg-ok").onclick = async () => { await kvSet("uitlegGezien", true); route(); };
+}
+async function bannersHtml() {
+  const [gezien, logs, laatste] = [await kvGet("uitlegGezien", false), await DB.all("logs"), await kvGet("laatsteBackup", null)];
+  return (gezien ? "" : `<div class="panel" style="border-left:6px solid var(--gold)"><b>Nieuw hier?</b><p class="hint" style="margin:6px 0">Lees in 2 minuten hoe het werkt.</p><button class="btn ghost" id="b-uitleg">Uitleg lezen</button></div>`)
+    + (backupNodig(logs.length, laatste) ? `<div class="panel" style="border-left:6px solid var(--gold)"><b>Tijd voor een back-up</b><p class="hint" style="margin:6px 0">${laatste ? "Je laatste back-up is meer dan een maand oud." : "Je hebt nog geen back-up."} Alles staat alleen op deze telefoon.</p><button class="btn ghost" id="b-backup">Back-up downloaden</button></div>` : "");
+}
+function bindBanners() {
+  if ($("#b-uitleg")) $("#b-uitleg").onclick = screenUitleg;
+  if ($("#b-backup")) $("#b-backup").onclick = async () => { await exportBackup(); route(); };
+}
+
 // ---------- logboek ----------
 async function screenLogboek() {
   const [logs, p] = [(await DB.all("logs")).sort((x, y) => y.datum.localeCompare(x.datum)), await getProfiel()];
@@ -177,7 +196,8 @@ async function screenKids() {
 // ---------- meer ----------
 async function screenMeer() {
   const custom = await DB.all("custom");
-  shell(`<div class="panel"><b>💛 Eigen kaart</b>
+  shell(`<button class="btn" id="uitleg">📖 Uitleg: zo werkt Slaap</button>
+    <div class="panel"><b>💛 Eigen kaart</b>
       <label class="l">Titel</label><input type="text" id="t"><label class="l">Opdracht</label><textarea id="o"></textarea>
       <label class="l">Leeftijd van - tot</label><div style="display:flex;gap:8px"><input type="text" id="lv" inputmode="numeric" value="2"><input type="text" id="lt" inputmode="numeric" value="14"></div>
       <label class="l">Minuten</label><input type="text" id="mi" inputmode="numeric" value="10">
@@ -197,6 +217,7 @@ async function screenMeer() {
     await DB.put("custom", { nr, cat: "E", titel: t, opdracht: o, lftMin: lv, lftMax: lt, min: mi, energie: 1, nodig: "-", tags: [] }); route();
   };
   $$("[data-delc]").forEach((b) => (b.onclick = async () => { if (confirm("Verwijderen?")) { await DB.del("custom", +b.dataset.delc); route(); } }));
+  $("#uitleg").onclick = screenUitleg;
   $("#vragen").onclick = async () => screenVraag({}, (await getProfiel())?.kinderen || []);
   $("#exp").onclick = exportBackup;
   $("#imp").onchange = (e) => importBackup(e.target.files[0]);
@@ -208,6 +229,7 @@ async function exportBackup() {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
   a.download = `slaap-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+  await kvSet("laatsteBackup", new Date().toISOString());
 }
 async function importBackup(file) {
   try {
