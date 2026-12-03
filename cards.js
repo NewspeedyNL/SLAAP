@@ -156,6 +156,121 @@ P|Wat speelt er online?|11-14|10|1|Vraag wat er speelt in de groepsapp of op soc
 C|Slaapplaylist|10-14|15|1|Maak samen een rustige afspeellijst voor het slapengaan. Om de beurt een nummer.|telefoon|telefoon
 P|Dilemma|11-14|10|1|Bespreek een dilemma: zou je een geheim van een vriend doorvertellen als het iemand helpt? Er is geen goed of fout.|-|
 R|Schermvrij kwartier|11-14|15|1|Leg de telefoons in een andere kamer en lig 15 minuten naast elkaar met een boek of tijdschrift.|boek|druk
+V|Dier dat gaat slapen|2-5|10|1|Lees een prentenboek over een dier dat gaat slapen. Vraag bij elke bladzijde: wat doet hij nu?|prentenboek|voorlezen
+V|Vertel het plaatje|3-6|10|1|Kijk naar een grote plaat in een boek en laat je kind vertellen wat er gebeurt. Jij vraagt: en toen?|prentenboek|voorlezen
+V|Herhaalboek|2-4|10|1|Lees een boek met een zin die steeds terugkomt. Laat je kind die zin elke keer mee zeggen.|prentenboek|voorlezen
+V|Verhaal met een geluid|2-6|10|1|Kies samen een geluid, zoals een kikker. Elke keer dat de kikker in het verhaal voorkomt, maakt je kind het geluid.|-|
+V|Opa's verhaal|4-14|15|1|Vertel een verhaal dat opa of oma vroeger vertelde, of bel ze even om er een te vragen.|-|
+V|De knuffel op reis|3-8|10|1|De knuffel was vandaag op reis. Waar ging hij heen? Je kind vertelt, jij vraagt door.|knuffel|
+V|Verhaal op de rug|4-9|10|1|Vertel een kort verhaal en teken het op de rug van je kind: de zon, de golven, een slak die kruipt.|-|aanraking
+V|Boekenclub voor twee|10-14|20|1|Lees allebei hetzelfde boek, elk in je eigen tempo. Praat elke avond vijf minuten over waar je bent.|2 dezelfde boeken|
+V|Kinderkrant|8-12|15|1|Lees samen een artikel uit een kinderkrant of het jeugdjournaal op papier. Wat vind jij ervan?|kinderkrant|
+V|Verhaal in drie zinnen|6-14|10|1|Vertel samen een verhaal in precies drie zinnen: begin, probleem, oplossing. Doe er drie.|-|
+V|Boek zonder woorden|3-7|10|1|Kijk samen een prentenboek zonder tekst. Je kind vertelt het verhaal bij de plaatjes.|woordloos prentenboek|
+V|Hoorspel opnemen|8-14|20|1|Neem samen een hoorspel van twee minuten op met je telefoon. Luister het morgen terug.|telefoon|telefoon
+V|Wat gebeurt er vannacht?|3-8|10|1|Vertel wat er 's nachts gebeurt terwijl iedereen slaapt: de bakker begint, de egel wordt wakker, de maan schijnt.|-|bang
+V|Waar gebeurd in ons gezin|3-10|10|1|Vertel een grappig waar verhaal over jullie gezin. De volgende keer mag je kind het zelf vertellen.|-|
+V|Dagboekroman|9-14|15|1|Lees een stukje voor uit een grappige dagboekroman en lach samen om de hoofdpersoon.|leesboek|voorlezen
+V|Gedicht uit je hoofd|7-14|10|1|Leer samen een kort gedicht van vier regels uit je hoofd en zeg het elke avond op.|gedicht|
+V|Over mijn werk|6-14|10|1|Vertel iets over je werk dat je kind nog niet weet: wat doe je de hele dag en wat vind je er leuk aan?|-|
+V|Het bibliotheekboek|4-10|15|1|Lees het boek dat je kind zelf uit de bieb koos, ook als je het voor de tiende keer leest.|bibliotheekboek|voorlezen
+P|Waar ben je blij om?|2-5|5|1|Vraag waar je kind vandaag blij om is. Help met keuzes: om de speeltuin, om opa of om het eten?|-|
+P|Drie dankjes|4-14|5|1|Zeg allebei drie dingen waar je dankbaar voor bent, ook kleine dingen. Begin zelf.|-|
+P|Goed nieuws vieren|5-14|5|1|Vraag naar iets goeds van vandaag. Reageer enthousiast en vraag door: hoe voelde dat? Wie was erbij?|-|
+P|Het lastigste moment|6-14|10|1|Vraag naar het lastigste moment van vandaag. Luister eerst en vraag dan: wat hielp je?|-|piekeren
+P|Wie was er aardig?|4-12|5|1|Wie was er vandaag aardig voor jou? En voor wie was jij aardig?|-|
+P|Vrienden|8-14|10|1|Vraag hoe het met vrienden gaat. Met wie speel je graag? Is er iemand die vaak alleen is?|-|
+P|Een vraag aan mij|6-14|5|1|Laat je kind jou één vraag stellen over vroeger of nu. Antwoord eerlijk.|-|
+P|Morgen anders|8-14|5|1|Vraag wat je kind morgen anders wil doen dan vandaag. Maak het samen klein en haalbaar.|-|
+P|Zorgen tekenen|4-9|10|1|Laat je kind een zorg tekenen. Bedenk samen wat helpt en teken dat ernaast.|papier, potloden|piekeren,bang
+P|Kleur van vandaag|3-8|5|1|Welke kleur had vandaag? Geel voor blij, blauw voor rustig, grijs voor saai? Waarom?|-|
+P|Cijfer voor de dag|5-12|5|1|Geef de dag een cijfer van 1 tot 10. Wat maakte er geen 1 van? Wat had er een 10 van gemaakt?|-|
+P|Grote vraag|10-14|10|1|Stel een grote vraag: wat is eerlijk? Wat maakt iemand een goede vriend? Wat vind jij belangrijk?|-|
+P|Over vijf jaar|11-14|10|1|Wat zou jij over vijf jaar tegen jezelf van nu zeggen? En wat tegen jezelf van vijf jaar geleden?|-|
+P|Wat lukte er?|4-14|5|1|Noem één ding dat vandaag lukte, ook als het moeilijk was. Vertel hoe je kind dat voor elkaar kreeg.|-|
+P|Ons fijnste samen|3-12|5|1|Vraag wat je kind het fijnste vindt om samen te doen. Plan het voor dit weekend.|-|
+P|De knuffel vraagt|2-6|5|1|Laat de knuffel aan je kind vragen hoe de dag was. Jij doet de knuffelstem.|knuffel|
+P|Was er iets spannends?|5-12|5|1|Vraag of er vandaag iets spannends was. Praat erover tot het minder groot voelt.|-|bang,piekeren
+P|Wat zag je online?|11-14|10|1|Vraag wat je kind vandaag online zag of speelde. Wat was leuk? Was er iets naars bij?|-|
+P|Morgen in drie stappen|7-14|5|1|Bespreek morgen in drie stappen: wat eerst, wat daarna en waar je zin in hebt.|-|piekeren
+P|Wie mis je?|4-12|5|1|Is er iemand die je mist? Bedenk samen hoe je die persoon iets liefs kunt sturen.|-|
+R|Robot en lappenpop|3-8|5|1|Word een stijve robot: alles strak aanspannen. Tel tot vijf en word een slappe lappenpop. Drie keer.|-|druk
+R|Citroen uitknijpen|4-10|5|1|Doe alsof je een citroen in je hand uitknijpt. Hard knijpen, dan loslaten. Daarna de andere hand.|-|druk
+R|Schildpad|3-8|5|1|Kruip in je schild als een schildpad: schouders hoog, hoofd in. Kom langzaam weer naar buiten. Drie keer.|-|druk
+R|Vingerademhaling|4-12|5|1|Ga met je vinger langs de andere hand: omhoog inademen, omlaag uitademen. Vijf vingers.|-|druk,piekeren
+R|Grote zeepbel|3-7|5|1|Adem in door je neus en blaas heel langzaam uit, alsof je een grote zeepbel maakt.|-|druk
+R|Bodyscan|9-14|10|1|Ga liggen en ga met je aandacht van je tenen tot je kruin. Benoem fluisterend wat je voelt.|-|piekeren
+R|Fantasiereis bos|4-12|10|1|Vertel langzaam: je loopt in een stil bos, de bladeren ritselen, je ruikt mos. Je kind zegt wat het nog meer ziet.|-|bang
+R|Fantasiereis maan|5-12|10|1|Vertel: je zweeft in een raketje rond de maan, alles is stil en zacht. Langzaam land je weer in bed.|-|
+R|Lievelingsplek|6-14|10|1|Laat je kind de mooiste plek bedenken waar het ooit was. Ga er in gedachten heen: wat zie, hoor en ruik je?|-|bang
+R|Neuriën|2-6|5|1|Neurie samen een liedje zonder woorden, steeds zachter. Voel het kriebelen in je lippen.|-|
+R|Zwaar en warm|5-12|5|1|Zeg: je armen worden zwaar en warm, je benen worden zwaar en warm. Laat je kind het fluisterend herhalen.|-|druk
+R|In en uit|6-12|5|1|Adem in en denk aan iets moois van vandaag. Adem uit en laat iets naars los. Vijf keer.|-|piekeren
+R|Golven|3-9|5|1|Laat je kind op de rug liggen. Adem in als een golf die aankomt, adem uit als een golf die terugloopt.|-|druk
+R|Gedachtentrein|8-14|10|1|Stel je voor dat je gedachten wagons van een trein zijn. Kijk ze voorbijrijden zonder in te stappen.|-|piekeren
+R|Stiltewedstrijd|4-10|5|1|Wie kan het langst helemaal stil zijn en alleen luisteren? Fluister daarna wat je hoorde.|-|druk
+R|Eerste ster|3-8|5|1|Doe het licht uit en kijk naar het plafond. Wie ziet als eerste een ster in het donker?|-|donker
+R|Welterusten, lijf|2-6|5|1|Zeg samen welterusten tegen elk lichaamsdeel: welterusten voetjes, welterusten buik, welterusten oortjes.|-|
+R|Yogaverhaal|4-9|10|1|Doe een yogaverhaal: wees een boom, een kat en een slapende muis. Eindig liggend.|-|druk
+R|Veertje|4-10|5|1|Leg een veertje of tissue op je hand en adem zo zacht uit dat het nét beweegt.|veer of tissue|druk
+R|Warm kopje|8-14|10|1|Drink samen een kopje kruidenthee of warme melk en praat zacht over niks.|thee of melk|
+R|Steeds langzamer|5-14|10|1|Luister naar een rustig nummer en tik zachtjes mee op de deken, elke keer langzamer.|telefoon|telefoon
+R|Dankbaar ademen|6-14|5|1|Denk bij elke inademing aan iets waar je dankbaar voor bent. Vijf keer.|-|piekeren
+C|Knuffelwacht|2-6|10|1|Leg samen de knuffels zo neer dat ze het bed bewaken. Wie past op welke kant?|knuffels|bang
+C|Eigen nachtlampje|5-10|15|1|Plak gekleurd papier op een pot en zet er een led-lichtje in. Zo heb je een eigen nachtlampje.|pot, papier, led-lichtje|bang
+C|Monsterspray|4-9|15|1|Maak samen een monster-weg-spray: een plantenspuit met water en een zelfgetekend etiket.|plantenspuit|bang
+C|Droomvanger|5-10|15|1|Teken samen een droomvanger die nare dromen tegenhoudt. Hang hem boven het bed.|papier, potloden|bang
+C|Gelukspot|5-12|10|1|Schrijf of teken elke avond één mooi moment op een briefje en doe het in een pot.|pot, briefjes|
+C|Versje voor de knuffel|3-8|10|1|Verzin samen een slaapversje voor de knuffel en zeg het elke avond.|-|
+C|Wolkenvormen|3-8|5|1|Vertel welke vormen je vandaag in de wolken zag, of verzin ze: een draak, een ijsje, een schoen.|-|
+C|Ogen dicht tekenen|5-12|10|1|Teken allebei met de ogen dicht een huis of een dier. Kijk daarna en lach.|papier, potlood|
+C|Jij als stripheld|7-14|15|1|Teken jezelf als stripfiguur met een superkracht. Hoe heet je?|papier, potlood|
+C|Haiku|10-14|10|1|Schrijf samen een haiku over vandaag: regels van 5, 7 en 5 lettergrepen.|papier|
+C|Plakboek|6-12|15|1|Plak een kaartje, foto of tekening van vandaag in een plakboek en schrijf er een zin bij.|plakboek, lijm|
+C|Dansen onder de deken|2-5|5|2|Dans op een rustig liedje, alleen met je handen en voeten onder de deken.|-|
+C|Slaapuitvinding|6-12|10|1|Wat zou er moeten bestaan om beter te slapen? Een kussen dat verhalen vertelt? Teken het.|papier|
+C|Kaartje voor morgen|5-12|15|1|Maak samen een kaartje voor iemand die je morgen ziet.|papier, potloden|
+C|Letters op de rug|5-10|5|1|Schrijf letters op de rug van je kind. Welk woord wordt het?|-|aanraking
+C|Woorden met jouw letter|4-8|10|1|Bedenk samen woorden die beginnen met de eerste letter van je naam. Wie bedenkt de gekste?|-|
+C|Mijn kamer als ik 18 ben|9-14|15|1|Schets hoe je kamer eruitziet als je 18 bent. Wat moet erin?|papier, potlood|
+C|Fluisterliedje|3-7|5|1|Fluister samen een liedje. Wie te hard fluistert, moet opnieuw beginnen.|-|
+S|Knuffel kiekeboe|2-3|5|1|Verstop de knuffel onder de deken en laat hem kiekeboe doen, steeds zachter.|knuffel|
+S|Wat hoor je?|2-5|5|1|Maak zachtjes een geluid: krassen, tikken of ritselen. Je kind raadt wat het is.|-|
+S|Stil dier|2-6|5|1|Doe zonder geluid een dier na. Je kind raadt welk dier het is. Daarna wisselen.|-|
+S|Tot tien en terug|2-5|5|1|Tel samen op je vingers tot tien en fluisterend weer terug.|-|
+S|Kleurenjacht|2-6|5|1|Zoek iets roods in de kamer, dan iets blauws, dan iets geels.|-|
+S|Lievelingsquiz|5-14|10|1|Raad elkaars lievelingsdingen: kleur, eten, dier, liedje. Wie weet er het meest?|-|
+S|Duimworstelen in slow motion|4-10|5|2|Duimworstelen, maar superlangzaam. Wie het langzaamst wint, wint echt.|-|
+S|Alfabet van vandaag|7-14|10|1|Noem om de beurt iets van vandaag met de A, de B, de C... Hoe ver komen jullie?|-|
+S|Twintig vragen|7-14|10|1|Denk aan iets. De ander mag twintig ja-nee-vragen stellen.|-|
+S|Uitbeelden in bed|5-12|10|2|Beeld een woord uit zonder te praten, liggend of zittend in bed.|-|
+S|Dobbelzin|5-12|10|1|Gooi een dobbelsteen: 1 is een dier, 2 een plek, 3 iets te eten... Maak er samen een zin mee.|dobbelsteen|
+S|Ik zie iets met de letter|4-9|5|1|Ik zie iets dat begint met de B. Fluisterend raden.|-|
+S|Vier dingen onthouden|3-7|10|1|Leg vier dingen neer, kijk tien tellen en dek ze af. Wat lag er?|4 kleine dingen|
+S|Thema-woorden|6-14|10|1|Noem om de beurt een dier, land of gerecht. Wie niets meer weet, krijgt een knuffel.|-|
+S|Makkelijke sudoku|8-12|10|1|Los samen een makkelijke sudoku op.|sudoku|
+S|Rekenraadsel|8-14|5|1|Geef een rekenraadsel: een slak klimt 3 meter per dag en zakt 's nachts 2 meter. Wanneer is hij boven?|-|
+S|Wat klopt er niet?|8-14|10|1|Vertel een verhaal waarin één ding niet klopt. De ander raadt wat.|-|
+S|Hoger of lager|6-12|10|1|Speel een kort rondje hoger-lager met een stapel speelkaarten.|speelkaarten|
+S|Rijmketting|6-12|10|1|Zeg een woord, de ander rijmt erop, jij weer... Wie stopt, mag het licht uitdoen.|-|
+S|Kleine puzzel|3-6|10|1|Leg samen op bed een puzzel van een paar stukjes. Daarna terug in de doos.|kleine puzzel|
+K|Altijd hetzelfde instoppen|2-8|5|1|Stop je kind elke avond op dezelfde manier in: voeten, zijkanten, kusje op het voorhoofd. Een vast ritueel.|-|aanraking,bang
+K|Bergwandeling op de rug|3-9|5|1|Laat je vingers als wandelaars over de rug lopen: bergop, bergaf, rennen en sluipen.|-|aanraking
+K|Kussengevecht in slow motion|3-8|5|2|Doe een kussengevecht, maar alles gaat superlangzaam. Wie het eerst lacht, is af.|kussen|
+K|Spinnenweb|3-8|5|1|Teken met je vinger een spinnenweb op de rug en laat er een spinnetje over wandelen.|-|aanraking
+K|Armen masseren|5-14|5|1|Masseer rustig de armen van je kind, van schouder tot vingers. Vraag wat fijn voelt.|-|aanraking
+K|Hoofdmassage|6-14|5|1|Masseer zacht de hoofdhuid van je kind met je vingertoppen, als shampoo zonder water.|-|aanraking,druk
+K|Knuffel naar keuze|2-8|5|1|Vraag welke knuffel je kind wil: een berenknuffel, een vlinderknuffel of een kriebelknuffel.|-|aanraking
+K|Rug aan rug|6-14|5|1|Zit even rug tegen rug en adem samen. Voel hoe de ander ademt.|-|aanraking
+K|Dit varkentje|2-4|5|1|"Dit varkentje ging naar de markt..." Tel de teentjes met het versje.|-|aanraking
+K|Laatste kriebel|2-6|5|2|Het kriebelmonster brengt een laatste kriebel en gaat dan zelf slapen.|-|aanraking
+K|Naam zingen|2-4|5|1|Wieg je kind heen en weer en zing zachtjes zijn of haar naam.|-|aanraking
+K|Warme voetjes|2-10|5|1|Wrijf de voeten van je kind warm met je handen of trek warme sokken aan.|warme sokken|aanraking
+K|Gewoon naast je|8-14|10|1|Ga tien minuten naast je kind op bed liggen. Geen vragen, tenzij je kind zelf begint.|-|
+K|Wolkdeken|2-6|5|1|Wikkel een zacht dekentje om je kind en vertel hoe zacht het is, als een wolk.|deken|bang
+K|Kusjesregen|2-6|5|1|Geef zachte kusjes op handjes, neus en wangen, als regendruppels.|-|aanraking
+K|Schouderklopje|10-14|2|1|Geef een schouderklopje en zeg één ding waar je trots op bent. Meer hoeft niet.|-|
+K|Hand vasthouden|4-14|5|1|Houd in het donker even de hand van je kind vast en adem samen rustig.|-|aanraking,bang
 `;
 
 export const CARDS = RAW.trim().split("\n").map((r, i) => {

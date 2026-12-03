@@ -23,8 +23,9 @@ test("kaarten: geldige velden, unieke titels en nummers", () => {
   });
 });
 
-test("dekking: elke leeftijd van 2 t/m 14 heeft minstens 30 kaarten", () => {
-  for (let l = 2; l <= 14; l++) assert.ok(dekking(CARDS, l) >= 30, `${l} jaar: ${dekking(CARDS, l)}`);
+test("dekking: minstens 250 kaarten, en elke leeftijd van 2 t/m 14 heeft er minstens 50", () => {
+  assert.ok(CARDS.length >= 250, `${CARDS.length}`);
+  for (let l = 2; l <= 14; l++) assert.ok(dekking(CARDS, l) >= 50, `${l} jaar: ${dekking(CARDS, l)}`);
 });
 
 test("dekking: elke soort heeft kaarten voor peuters, schoolkinderen en tieners", () => {
@@ -32,7 +33,7 @@ test("dekking: elke soort heeft kaarten voor peuters, schoolkinderen en tieners"
 });
 
 test("dekking: broers en zussen samen hebben genoeg keus", () => {
-  for (const lfts of [[3, 6], [5, 9], [7, 12], [10, 14]]) assert.ok(CARDS.filter((c) => pastLeeftijd(c, lfts)).length >= 15, lfts.join("+"));
+  for (const lfts of [[3, 6], [5, 9], [7, 12], [10, 14]]) assert.ok(CARDS.filter((c) => pastLeeftijd(c, lfts)).length >= 60, lfts.join("+"));
 });
 
 // ---------- leeftijd en kiezen ----------

@@ -14,10 +14,10 @@
 Soorten: 📖 Verhalen · 💬 Praten · 🌙 Rust · 🎨 Creatief · 🎲 Stille spelletjes · 🤗 Knuffel, plus 💛 eigen kaarten. De volledige uitleg staat in de app (Meer → Uitleg) en in `uitleg.js`.
 
 ## Kaarten
-144 kaarten. De tests bewaken de dekking:
-- elke leeftijd van 2 t/m 14 jaar heeft minstens 30 kaarten;
+259 kaarten, gebaseerd op onderzoek naar slaaprituelen en ontspanning bij kinderen (zie [ONDERZOEK.md](ONDERZOEK.md)). De tests bewaken de dekking:
+- elke leeftijd van 2 t/m 14 jaar heeft minstens 50 kaarten (2 jaar: 57, 8 jaar: 186);
 - elke soort heeft kaarten voor peuters (3), schoolkinderen (8) en tieners (13);
-- broers en zussen samen (bijvoorbeeld 3+6, 5+9, 7+12, 10+14) hebben minstens 15 gedeelde kaarten.
+- broers en zussen samen (bijvoorbeeld 3+6, 5+9, 7+12, 10+14) hebben minstens 60 gedeelde kaarten.
 
 Antwoorden in de vragenlijst sturen de keuze. Bij "bang in het donker" komen er minder zaklampkaarten en meer geruststellende kaarten. Bij "druk" of "piekeren" komen er meer kaarten met ademen en rust, en minder actieve kaarten.
 
