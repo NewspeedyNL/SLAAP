@@ -1,3 +1,4 @@
+import { taalKeuzeHtml, koppelTaalKeuze } from "./kern/i18n.js";
 import { esc, lokaalHtml } from "./kern/util.js";
 import { CATS, CARDS } from "./cards.js";
 import { maakKaart } from "./kern/kaart.js";
@@ -197,7 +198,7 @@ async function screenKids() {
 // ---------- meer ----------
 async function screenMeer() {
   const custom = await DB.all("custom");
-  shell(`<button class="btn" id="uitleg">📖 Uitleg: zo werkt Slaap</button>
+  shell(`<div class="panel" style="display:flex;justify-content:space-between;align-items:center"><b>🌐 Taal</b>${taalKeuzeHtml()}</div><button class="btn" id="uitleg">📖 Uitleg: zo werkt Slaap</button>
     <div class="panel"><b>💛 Eigen kaart</b>
       <label class="l">Titel</label><input type="text" id="t"><label class="l">Opdracht</label><textarea id="o"></textarea>
       <label class="l">Leeftijd van - tot</label><div style="display:flex;gap:8px"><input type="text" id="lv" inputmode="numeric" value="2"><input type="text" id="lt" inputmode="numeric" value="14"></div>
@@ -218,7 +219,7 @@ async function screenMeer() {
     await DB.put("custom", { nr, cat: "E", titel: t, opdracht: o, lftMin: lv, lftMax: lt, min: mi, energie: 1, nodig: "-", tags: [] }); route();
   };
   $$("[data-delc]").forEach((b) => (b.onclick = async () => { if (confirm("Verwijderen?")) { await DB.del("custom", +b.dataset.delc); route(); } }));
-  $("#uitleg").onclick = screenUitleg;
+  koppelTaalKeuze(); $("#uitleg").onclick = screenUitleg;
   $("#vragen").onclick = async () => screenVraag({}, (await getProfiel())?.kinderen || []);
   $("#exp").onclick = exportBackup;
   $("#imp").onchange = (e) => importBackup(e.target.files[0]);
