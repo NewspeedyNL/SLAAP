@@ -1,4 +1,5 @@
 import { CATS, CARDS } from "./cards.js";
+import { maakKaart } from "./kern/kaart.js";
 import { gewichten, verwerkFeedback } from "./engine.js";
 import { DB, kvGet, kvSet } from "./store.js";
 import { VRAGEN, volgende, voortgang, kindFout, profiel as maakProfiel } from "./vragenlijst.js";
@@ -111,7 +112,7 @@ async function trek(ctx, skip) {
 function showCard(c, { ctx, skip, mee, relaxed }) {
   const st = STYLE[c.cat]; const ci = catInfo(c.cat);
   const lft = c.lftMin != null ? `${c.lftMin}-${c.lftMax} jaar` : "alle leeftijden";
-  shell(`<div class="stage"><div class="flip" id="flip">
+  shell(`<div class="stage"><div class="flip" id="flip" data-icoon="${st.icoon}">
       <div class="face back" style="background:linear-gradient(160deg,${st.kleur},#0d1330)"><div style="font-size:38px;color:#FFE7A3">☾</div><div class="logo">Slaap</div>
         <div class="tap">${st.icoon} ${esc(ci.naam)}</div><div class="tap">tik om te openen</div></div>
       <div class="face frontf"><div class="hd" style="background:${st.kleur}"><small>${st.icoon} ${esc(ci.naam)}${c.nr < 1000 ? ` · #${c.nr}` : ""}</small><h2>${esc(c.titel)}</h2></div>
@@ -122,7 +123,7 @@ function showCard(c, { ctx, skip, mee, relaxed }) {
     <div id="acts" style="visibility:hidden"><button class="btn" id="klaar" style="background:${st.kleur}">Gedaan, hoe was het?</button>
       <button class="btn ghost" id="next">Andere kaart</button><button class="btn ghost" id="home">Terug</button></div>`,
   { title: ci.naam, sub: mee.map((k) => k.naam).join(" & "), nav: false });
-  $("#flip").onclick = () => { $("#flip").classList.add("open"); setTimeout(() => ($("#acts").style.visibility = "visible"), 450); };
+  maakKaart($("#flip"), { onOpen: () => ($("#acts").style.visibility = "visible") });
   $("#home").onclick = route;
   $("#next").onclick = () => trek(ctx, [...skip, c.nr]);
   $("#klaar").onclick = () => screenFeedback(c, mee);

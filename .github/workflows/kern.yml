@@ -1,0 +1,13 @@
+name: kern-gelijk
+on: [push, pull_request]
+jobs:
+  kern:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vergelijk kern/ met Gelukspoor
+        run: |
+          for f in kaart.css kaart.js; do
+            curl -fsSL "https://raw.githubusercontent.com/NewspeedyNL/gelukspoor/main/kern/$f" -o "/tmp/$f" || { echo "::warning::kern/$f nog niet op gelukspoor/main"; continue; }
+            cmp -s "kern/$f" "/tmp/$f" || echo "::warning file=kern/$f::kern/$f wijkt af van NewspeedyNL/gelukspoor. Kopieer de nieuwste versie."
+          done
