@@ -1,29 +1,50 @@
-# Slaap ☾
+<p align="center"><img src="icons/icon-192.png" width="96" alt="Slaap-logo"></p>
 
-**S**amen **L**euke **A**vond **A**ctiviteiten **P**ret. Elke avond één rustige activiteit voor het halfuurtje voor het slapengaan, passend bij de leeftijd van je kinderen (2 tot 14 jaar). Een aftakking van [Gelukspoor](https://github.com/NewspeedyNL/gelukspoor).
+# Slaap
 
-Ontwikkelversie: **https://newspeedynl.github.io/slaap/**
+**S**amen **L**euke **A**vond **A**ctiviteiten **P**ret. Elke avond één rustige activiteit voor het halfuurtje voor het slapengaan, passend bij de leeftijd van je kinderen (2 tot 14 jaar).
+
+**Live: https://slaap.gelukspoor.nl** · Familie: [Gelukspoor](https://github.com/NewspeedyNL/gelukspoor) en [Vonk](https://github.com/NewspeedyNL/vonk)
 
 ## Hoe het werkt
-1. Je vult je kinderen in (naam + geboortemaand) en 4 korte vragen: tijd, hoe het inslapen gaat, wat werkt en wat liever niet.
-2. 's Avonds kies je wie er meedoet, hoeveel tijd je hebt en waar jullie zin in hebben. Je trekt een kaart die bij **alle** kinderen past. Liggen de leeftijden te ver uit elkaar, dan krijg je een kaart voor de jongste en helpt de oudste.
-3. Na afloop geeft elk kind een smiley en zeg je of het inslapen rustig ging. Daarmee leert de app welke kaarten en soorten bij jullie werken.
+1. Je vult je kinderen in met naam en geboortemaand. De leeftijd groeit vanzelf mee. Daarna beantwoord je 4 vragen: tijd, hoe het inslapen gaat, wat werkt en wat liever niet.
+2. 's Avonds kies je wie er meedoet, hoeveel tijd je hebt (5 tot 30 min) en waar jullie zin in hebben. Je trekt een kaart die bij **alle** kinderen past. Liggen de leeftijden te ver uit elkaar, dan krijg je een kaart voor de jongste en helpt de oudste.
+3. Na afloop geeft elk kind een smiley en zeg je of het inslapen rustig ging. Daar leert de app van, per kaart en per kenmerk.
 
-Soorten: Verhalen 📖 · Praten 💬 · Rust 🌙 · Creatief 🎨 · Stille spelletjes 🎲 · Knuffel 🤗, plus je eigen kaarten 💛.
+Soorten: 📖 Verhalen · 💬 Praten · 🌙 Rust · 🎨 Creatief · 🎲 Stille spelletjes · 🤗 Knuffel, plus 💛 eigen kaarten. De volledige uitleg staat in de app (Meer → Uitleg) en in `uitleg.js`.
 
-## Code (geen build, geen dependencies)
+## Kaarten
+144 kaarten. De tests bewaken de dekking:
+- elke leeftijd van 2 t/m 14 jaar heeft minstens 30 kaarten;
+- elke soort heeft kaarten voor peuters (3), schoolkinderen (8) en tieners (13);
+- broers en zussen samen (bijvoorbeeld 3+6, 5+9, 7+12, 10+14) hebben minstens 15 gedeelde kaarten.
+
+Antwoorden in de vragenlijst sturen de keuze. Bij "bang in het donker" komen er minder zaklampkaarten en meer geruststellende kaarten. Bij "druk" of "piekeren" komen er meer kaarten met ademen en rust, en minder actieve kaarten.
+
+## Privacy
+Geen server, geen accounts, geen tracking. Namen, geboortemaanden en het logboek staan alleen op het apparaat (IndexedDB `slaap`). De back-up is een JSON-bestand, met een herinnering na 30 dagen.
+
+## Code
+Geen build-stap en geen dependencies.
+
 | Bestand | Wat |
 |---|---|
-| `cards.js` | 144 kaarten in tekstformaat (`soort\|titel\|leeftijd\|min\|energie\|opdracht\|nodig\|tags`). **Alleen onderaan toevoegen**: het nummer is de regelpositie. |
-| `logic.js` | leeftijd, kaart kiezen (leeftijd, tijd, soort, recent), statistiek |
+| `cards.js` | kaarten (`soort\|titel\|leeftijd\|min\|energie\|opdracht\|nodig\|tags`). **Alleen onderaan toevoegen**: het nummer is de regelpositie. |
+| `logic.js` | leeftijd, kaart kiezen (leeftijd, tijd, soort, recent), statistiek, back-up-herinnering |
 | `engine.js` | gezinsprofiel → gewichten, leren van smileys |
-| `vragenlijst.js` | ouder-vragen, controle kinderen, profiel |
-| `store.js` | IndexedDB (`slaap`) |
+| `vragenlijst.js` | vragen voor de ouder, controle van de kinderen, profiel |
+| `uitleg.js` | handleiding in de app |
+| `store.js` | IndexedDB |
 | `app.js` / `app.html` | UI |
 
-`npm test` draait de unit tests (Node 22). Ze lopen ook automatisch op GitHub Actions. De test controleert onder meer dat elke leeftijd van 2 t/m 14 minstens 30 kaarten heeft.
+```bash
+npm test   # unit tests (Node 22), draaien ook op GitHub Actions
+```
 
-Verhoog na elke wijziging `CACHE` in `sw.js` (`slaap-v2`, …).
+Verhoog na elke wijziging `CACHE` in `sw.js` (`slaap-v3`, …).
 
-## Hosten
-Settings → Pages → Deploy from a branch → `main` / `(root)`.
+## Hosting
+GitHub Pages vanaf `main` / `(root)`. Het bestand `CNAME` koppelt de repo aan slaap.gelukspoor.nl. De DNS staat bij TransIP: een CNAME-record `slaap` naar `newspeedynl.github.io.`
+
+## Meedoen
+Eenmansproject. Vooral welkom: kaarten voor peuters en tieners, en een blik van pedagogen of slaapcoaches op de kaarten per leeftijd. Open een issue of mail naar info@gelukspoor.nl.
