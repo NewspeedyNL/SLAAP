@@ -22,7 +22,7 @@ Soorten: 📖 Verhalen · 💬 Praten · 🌙 Rust · 🎨 Creatief · 🎲 Stil
 Antwoorden in de vragenlijst sturen de keuze. Bij "bang in het donker" komen er minder zaklampkaarten en meer geruststellende kaarten. Bij "druk" of "piekeren" komen er meer kaarten met ademen en rust, en minder actieve kaarten.
 
 ## Privacy
-Geen server, geen accounts, geen tracking. Namen, geboortemaanden en het logboek staan alleen op het apparaat (IndexedDB `slaap`). De back-up is een JSON-bestand, met een herinnering na 30 dagen.
+Geen server, geen accounts, geen tracking. **Begin daarom op het apparaat waarmee je blijft werken**; overstappen kan met een back-up. Namen, geboortemaanden en het logboek staan alleen op het apparaat (IndexedDB `slaap`). De back-up is een JSON-bestand, met een herinnering na 30 dagen.
 
 ## Code
 Geen build-stap en geen dependencies.
@@ -41,7 +41,7 @@ Geen build-stap en geen dependencies.
 npm test   # unit tests (Node 22), draaien ook op GitHub Actions
 ```
 
-Verhoog na elke wijziging `CACHE` in `sw.js` (`slaap-v3`, …).
+Na elke wijziging: `npm run versie` (zie Onderhoud).
 
 ## Hosting
 GitHub Pages vanaf `main` / `(root)`. Het bestand `CNAME` koppelt de repo aan slaap.gelukspoor.nl. De DNS staat bij TransIP: een CNAME-record `slaap` naar `newspeedynl.github.io.`
@@ -49,16 +49,17 @@ GitHub Pages vanaf `main` / `(root)`. Het bestand `CNAME` koppelt de repo aan sl
 ## Meedoen
 Eenmansproject. Vooral welkom: kaarten voor peuters en tieners, en een blik van pedagogen of slaapcoaches op de kaarten per leeftijd. Open een issue of mail naar info@gelukspoor.nl.
 
+## Voor professionals
+Fysiotherapeuten, POH-GGZ, coaches, pedagogen en anderen mogen de apps en kaarten gratis met cliënten gebruiken, ook in een betaalde praktijk, en kaarten printen voor hun eigen cliënten. Verkopen of opnemen in een betaald product kan alleen in overleg. Uitleg: https://gelukspoor.nl/professionals.html
+
 ## Licentie
 Code: MIT (`LICENSE`). Kaartteksten en uitleg: CC BY-NC-SA 4.0, met extra toestemming voor professionals om de kaarten met cliënten te gebruiken (`LICENSE-INHOUD.md`). Namen en logo's zijn niet vrijgegeven.
 
-## Gedeelde kern
-`kern/` (kaartstijl en kaartinteractie) is gelijk in Gelukspoor, Vonk en Slaap. Pas hem alleen aan in `NewspeedyNL/gelukspoor/kern` en kopieer hem daarna naar de andere repo's. In Vonk en Slaap waarschuwt GitHub Actions als de kopie afwijkt.
-
-## Onderhoud
-- `kern/` bevat alles wat de drie apps delen: kaartstijl en -interactie, basis-CSS (`basis.css`), IndexedDB (`store.js`), hulpfuncties (`util.js`) en de cache-versie (`swversie.mjs`).
-- Na elke wijziging: `npm run versie`. De cache-naam in `sw.js` is dan een hash van alle bestanden; `npm test` faalt als je het vergeet. Met de hand ophogen is niet meer nodig.
-- Tests draaien bij elke push en maandelijks. Issues: sjablonen voor kaartideeën en fouten.
+## Onderhoud en gedeelde kern
+`kern/` is gelijk in Gelukspoor, Vonk en Slaap: kaartstijl en -interactie (`kaart.css`, `kaart.js`), basis-CSS (`basis.css`), IndexedDB (`store.js`), hulpfuncties (`util.js`), taalmotor (`i18n.js`, `taal-en.js`) en cache-versie (`swversie.mjs`). Gelukspoor heeft daarnaast `hulp.js` (crisisnummers per taal).
+- Pas `kern/` alleen aan in `NewspeedyNL/gelukspoor` en kopieer het daarna naar Vonk en Slaap. Daar waarschuwt GitHub Actions (`kern-gelijk`) als een kopie afwijkt.
+- Na elke wijziging: `npm run versie`. De cache-naam in `sw.js` wordt dan een hash van alle bestanden; `npm test` faalt als je het vergeet.
+- Tests draaien bij elke push en maandelijks. Issues: sjablonen voor kaartideeën, feedback en fouten.
 
 ## Talen
 Nederlands is de hoofdtaal. Onder Meer → Taal (en rechtsboven op de site) kies je English. Alleen de tekst op het scherm verandert: opslag (lokaal), layout en werking blijven gelijk. Vertalingen staan in `taal/en.js` (UI) en `taal/en-kaarten.js` (kaarten per nummer); de motor is `kern/i18n.js`. De test meldt kaarten zonder vertaling.
