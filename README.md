@@ -59,3 +59,6 @@ Code: MIT (`LICENSE`). Kaartteksten en uitleg: CC BY-NC-SA 4.0, met extra toeste
 - `kern/` bevat alles wat de drie apps delen: kaartstijl en -interactie, basis-CSS (`basis.css`), IndexedDB (`store.js`), hulpfuncties (`util.js`) en de cache-versie (`swversie.mjs`).
 - Na elke wijziging: `npm run versie`. De cache-naam in `sw.js` is dan een hash van alle bestanden; `npm test` faalt als je het vergeet. Met de hand ophogen is niet meer nodig.
 - Tests draaien bij elke push en maandelijks. Issues: sjablonen voor kaartideeën en fouten.
+
+## Talen
+Nederlands is de hoofdtaal. Onder Meer → Taal (en rechtsboven op de site) kies je English. Alleen de tekst op het scherm verandert: opslag (lokaal), layout en werking blijven gelijk. Vertalingen staan in `taal/en.js` (UI) en `taal/en-kaarten.js` (kaarten per nummer); de motor is `kern/i18n.js`. De test meldt kaarten zonder vertaling.
