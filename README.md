@@ -2,7 +2,7 @@
 
 **S**amen **L**euke **A**vond **A**ctiviteiten **P**ret. Elke avond één rustige activiteit voor het halfuurtje voor het slapengaan, passend bij de leeftijd van je kinderen (2 tot 14 jaar). Een aftakking van [Gelukspoor](https://github.com/NewspeedyNL/gelukspoor).
 
-Ontwikkelversie: **https://newspeedynl.github.io/slaap/**
+Live: **https://slaap.gelukspoor.nl** (onderdeel van [Gelukspoor](https://gelukspoor.nl))
 
 ## Hoe het werkt
 1. Je vult je kinderen in (naam + geboortemaand) en 4 korte vragen: tijd, hoe het inslapen gaat, wat werkt en wat liever niet.
@@ -27,3 +27,6 @@ Verhoog na elke wijziging `CACHE` in `sw.js` (`slaap-v2`, …).
 
 ## Hosten
 Settings → Pages → Deploy from a branch → `main` / `(root)`.
+
+### Eigen domein
+Het bestand `CNAME` koppelt deze repo aan zijn subdomein van gelukspoor.nl. DNS (bij TransIP): CNAME-record met de naam van de app → `newspeedynl.github.io.`
