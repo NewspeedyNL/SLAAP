@@ -1,3 +1,4 @@
+import { esc, lokaalHtml } from "./kern/util.js";
 import { CATS, CARDS } from "./cards.js";
 import { maakKaart } from "./kern/kaart.js";
 import { gewichten, verwerkFeedback } from "./engine.js";
@@ -9,7 +10,6 @@ import { UITLEG } from "./uitleg.js";
 // ---------- helpers ----------
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const catInfo = (id) => (id === "E" ? { id: "E", naam: "Eigen kaarten", sub: "door jullie bedacht" } : CATS.find((c) => c.id === id));
 const allCards = async () => [...CARDS, ...(await DB.all("custom"))];
 const fmtDate = (d) => new Date(d).toLocaleDateString("nl-NL", { weekday: "short", day: "numeric", month: "short" });
@@ -33,7 +33,7 @@ const route = () => ({ vanavond: screenVanavond, logboek: screenLogboek, kids: s
 
 // ---------- welkom en instellen ----------
 function screenWelkom() {
-  shell(`<div class="panel"><b>Het halfuurtje voor het slapen</b>
+  shell(`${lokaalHtml({ app: "Slaap", wat: "je gezinsprofiel en logboek" })}<div class="panel"><b>Het halfuurtje voor het slapen</b>
     <p>Slaap geeft elke avond één rustige activiteit die past bij de leeftijd van je kinderen: een verhaal, een praatje, ademen, tekenen, een stil spelletje of knuffelen.</p>
     <p class="hint">Eerst vul je je kinderen in en 4 korte vragen. Daarna leert de app van wat jullie leuk vinden. Alles blijft op dit apparaat.</p></div>
     <button class="btn gold" id="go">Beginnen</button>`, { nav: false });
