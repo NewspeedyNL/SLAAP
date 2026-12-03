@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F2A4D">
 <title>Slaap – samen leuke avondactiviteiten</title>
+<meta name="description" content="Elke avond een rustige activiteit voor het slapengaan, passend bij de leeftijd van je kinderen (2 tot 14 jaar). Gratis en zonder account.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:title" content="Slaap">
+<meta property="og:description" content="Elke avond een rustige activiteit voor het slapengaan, passend bij de leeftijd van je kinderen (2 tot 14 jaar). Gratis en zonder account.">
+<meta property="og:image" content="https://slaap.gelukspoor.nl/icons/icon-512.png">
+<meta property="og:url" content="https://slaap.gelukspoor.nl/">
 <style>
 body{margin:0;background:#F6F4EF;color:#2B2A33;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:linear-gradient(120deg,#1F2A4D,#3d3a6e 70%,#E0A526);color:#fff;padding:40px 22px 34px;border-radius:0 0 28px 28px;text-align:center}
@@ -15,17 +21,30 @@ main{max-width:560px;margin:0 auto;padding:18px 18px 40px}
 .panel{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .btn{display:block;text-align:center;border-radius:14px;padding:15px;font:600 17px system-ui;color:#fff;background:#E0A526;text-decoration:none;margin:14px 0}
 .hint{color:#6B6875;font-size:14px}a{color:#1F2A4D}
+.logo{display:block;width:76px;height:76px;margin:0 auto 6px;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><h1>Slaap ☾</h1><p>Samen Leuke Avond Activiteiten Pret</p></header>
+<header><img class="logo" src="icons/logo.svg" alt="" width="76" height="76"><h1>Slaap</h1><p>Samen Leuke Avond Activiteiten Pret</p></header>
 <main>
 <div class="panel"><b>Het halfuurtje voor het slapen</b>
 <p>Elke avond één rustige activiteit die past bij de leeftijd van je kinderen (2 tot 14 jaar): een verhaal, een praatje over de dag, ademen, tekenen, een stil spelletje of knuffelen. Na afloop zeg je wat de kinderen ervan vonden. Zo leert de app wat bij jullie werkt.</p></div>
+<div class="panel" id="ios" hidden><b>iPhone of iPad?</b><p class="hint">Zet Slaap eerst op je beginscherm: tik op <b>Deel</b> (vierkantje met pijl) en kies <b>Zet op beginscherm</b>. Open de app daarna vanaf je beginscherm. Anders staan je gegevens in Safari en niet in de app.</p></div>
+<button class="btn" id="install" hidden style="width:100%;border:0;cursor:pointer">📲 Installeer de app</button>
 <a class="btn" href="app.html">Open Slaap</a>
 <div class="panel"><b>Installeren</b><p class="hint">Android (Chrome): menu ⋮ → <i>App installeren</i>. iPhone (Safari): deelknop → <i>Zet op beginscherm</i>. Installeer eerst en open dan de app vanaf je beginscherm, anders staan je gegevens in Safari.</p></div>
 <div class="panel"><b>Familie</b><p class="hint">Vonk en Slaap horen bij <a href="https://gelukspoor.nl/">Gelukspoor</a>. Ook in de familie: <a href="https://vonk.gelukspoor.nl/">Vonk</a>, geheime opdrachten voor stellen.</p></div>
 <div class="panel"><b>Privacy</b><p class="hint">Geen accounts, geen server, geen tracking. Namen en logboek blijven op je eigen apparaat. <a href="privacy.html">Privacyverklaring</a></p></div>
 </main>
+<script>
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) location.replace("app.html");
+if (ios) document.getElementById("ios").hidden = false;
+let prompt = null;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); prompt = e; document.getElementById("install").hidden = false; });
+document.getElementById("install").onclick = async () => { if (!prompt) return; prompt.prompt(); await prompt.userChoice; prompt = null; document.getElementById("install").hidden = true; };
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
 </body>
 </html>
