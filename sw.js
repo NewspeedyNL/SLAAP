@@ -1,4 +1,4 @@
-const CACHE = "slaap-v2";
+const CACHE = "slaap-v3";
 const FILES = ["./", "index.html", "app.html", "app.js", "store.js", "logic.js", "uitleg.js", "cards.js", "engine.js", "vragenlijst.js", "privacy.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/logo.svg", "icons/apple-touch-icon.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
