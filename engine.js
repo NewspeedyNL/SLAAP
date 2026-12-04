@@ -29,7 +29,24 @@ export function gewicht(card, profiel, learned = {}) {
   return clamp(Math.round(w * 1000) / 1000, 0, 10);
 }
 
-export const gewichten = (cards, profiel, learned) => Object.fromEntries(cards.map((c) => [c.nr, gewicht(c, profiel, learned)]));
+/** max = hoogste toegestane niveau (comfortzone); kaarten erboven krijgen gewicht 0. */
+export const gewichten = (cards, profiel, learned, max = 3) => Object.fromEntries(cards.map((c) => [c.nr, niveauVan(c) <= max ? gewicht(c, profiel, learned) : 0]));
+
+// ---------- comfortzone ----------
+/** Niveau 1 (vertrouwd, rustig) t/m 3 (bijzonder). Eigen kaarten zijn 1; een veld `niveau` op de kaart gaat voor. */
+export function niveauVan(card) {
+  if (card.niveau >= 1 && card.niveau <= 3) return card.niveau;
+  if (card.min == null) return 1;
+  const t = deriveTags(card);
+  let p = 0;
+  if (t.has("en:2")) p += 2;
+  if (t.has("donker")) p += 2;
+  if (t.has("telefoon")) p++;
+  if (t.has("size:lang")) p++;
+  return p <= 1 ? 1 : p <= 2 ? 2 : 3;
+}
+/** Standaardplafond zonder grens-check: bij een druk lijf of laat inslapen voorzichtig. */
+export const standaardPlafond = (p) => ((p?.inslapen || []).some((x) => x === "druk" || x === "laat") ? 1 : 2);
 
 /**
  * Verwerk feedback. fb = { scores: { kindId: -1..2 }, rustig: true|false|null, nooit: bool }.

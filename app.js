@@ -2,7 +2,8 @@ import { taalKeuzeHtml, koppelTaalKeuze } from "./kern/i18n.js";
 import { esc, lokaalHtml } from "./kern/util.js";
 import { CATS, CARDS } from "./cards.js";
 import { maakKaart } from "./kern/kaart.js";
-import { gewichten, verwerkFeedback } from "./engine.js";
+import { gewichten, verwerkFeedback, niveauVan, standaardPlafond } from "./engine.js";
+import { nieuwComfort, inComfortWeek, maxNiveau, grensNodig, verwerkGrens, grensUitstellen, checkNodig, verwerkCheck, uitdagingMogelijk, antwoordAanbod, uitdagingGetrokken, uitdagingNiveau, verwerkUitdaging, kiesVoorbeelden, kiesAlternatieven, COMFORT_DAGEN } from "./kern/comfort.js";
 import { DB, kvGet, kvSet } from "./store.js";
 import { VRAGEN, volgende, voortgang, kindFout, profiel as maakProfiel } from "./vragenlijst.js";
 import { STYLE, TIJDEN, DEFAULT_CTX, leeftijd, kiesKaart, dekking, recenteNrs, SCORES, soortStats, favorieten, validBackup, backupNodig } from "./logic.js";
@@ -16,6 +17,12 @@ const allCards = async () => [...CARDS, ...(await DB.all("custom"))];
 const fmtDate = (d) => new Date(d).toLocaleDateString("nl-NL", { weekday: "short", day: "numeric", month: "short" });
 const getProfiel = () => kvGet("profiel", null);
 const getLearned = () => kvGet("learned", {});
+async function getComfort() {
+  let c = await kvGet("comfort", null);
+  if (!c) { c = nieuwComfort(new Date(), await DB.all("logs")); await kvSet("comfort", c); }
+  return c;
+}
+const setComfort = (c) => kvSet("comfort", c);
 const kids = (p) => (p?.kinderen || []).map((k) => ({ ...k, lft: leeftijd(k.geboren) }));
 const emoji = (v) => SCORES.find((s) => s[0] === v)?.[1] || "";
 let tab = "vanavond";
@@ -64,7 +71,7 @@ function screenKinderen(lijst, nieuw = false) {
 
 function screenVraag(a, lijst, hist = []) {
   const q = volgende(a);
-  if (!q) return eenmalig(async () => { await kvSet("profiel", maakProfiel(a, lijst)); tab = "vanavond"; route(); });
+  if (!q) return eenmalig(async () => { await kvSet("profiel", maakProfiel(a, lijst)); tab = "vanavond"; grensNodig(await getComfort()) ? screenGrens() : route(); });
   const v = voortgang(a); const sel = new Set();
   shell(`<div class="panel"><div class="hint">Vraag ${v.klaar + 1} van ${v.totaal}</div><b>${esc(q.t)}</b>
     <div class="opts" style="flex-direction:column">${q.o.map(([val, l]) => `<button data-v='${JSON.stringify(val)}'>${esc(l)}</button>`).join("")}</div>
@@ -82,7 +89,7 @@ function screenVraag(a, lijst, hist = []) {
 // ---------- vanavond ----------
 async function screenVanavond() {
   const p = await getProfiel(); if (!p) return screenWelkom();
-  const banners = await bannersHtml();
+  const banners = (await bannersHtml()) + (await comfortPanels(p));
   const ks = kids(p);
   const ctx = { ...DEFAULT_CTX, tijd: p.tijd, ...(await kvGet("ctx", {})) };
   ctx.kids = ctx.kids.filter((id) => ks.some((k) => k.id === id));
@@ -93,7 +100,7 @@ async function screenVanavond() {
       <div class="panel"><b>Waar hebben jullie zin in?</b><div class="opts"><button data-s="*" class="${ctx.soort === "*" ? "on" : ""}">Verras ons</button>
         ${CATS.map((c) => `<button data-s="${c.id}" class="${ctx.soort === c.id ? "on" : ""}">${STYLE[c.id].icoon} ${esc(c.naam)}</button>`).join("")}</div></div>
       <button class="btn gold" id="trek">☾ Trek een kaart</button>`, { sub: `${new Date().toLocaleDateString("nl-NL", { weekday: "long" })}avond` });
-    bindBanners();
+    bindBanners(); bindComfort();
     $$("[data-kid]").forEach((b) => (b.onclick = () => { const id = b.dataset.kid; ctx.kids = ctx.kids.includes(id) ? ctx.kids.filter((x) => x !== id) : [...ctx.kids, id]; render(); }));
     $$("[data-t]").forEach((b) => (b.onclick = () => { ctx.tijd = +b.dataset.t; render(); }));
     $$("[data-s]").forEach((b) => (b.onclick = () => { ctx.soort = b.dataset.s; render(); }));
@@ -105,12 +112,21 @@ async function screenVanavond() {
 async function trek(ctx, skip) {
   const [p, cards, logs, learned] = [await getProfiel(), await allCards(), await DB.all("logs"), await getLearned()];
   const mee = kids(p).filter((k) => ctx.kids.includes(k.id));
-  const { card, relaxed } = kiesKaart(cards, { ctx: { ...ctx, lfts: mee.map((k) => k.lft) }, weights: gewichten(cards, p, learned), recent: recenteNrs(logs), skip });
+  const comfort = await getComfort(); const sp = standaardPlafond(p);
+  const opts = { ctx: { ...ctx, lfts: mee.map((k) => k.lft) }, recent: recenteNrs(logs), skip };
+  const un = uitdagingNiveau(comfort, sp);
+  if (un) {
+    const w = gewichten(cards, p, learned, un);
+    for (const k of cards) if (niveauVan(k) !== un) w[k.nr] = 0;
+    const { card: u, relaxed: ur } = kiesKaart(cards, { ...opts, weights: w });
+    if (u && !ur) return showCard(u, { ctx, skip, mee, relaxed: false, uitdaging: un });
+  }
+  const { card, relaxed } = kiesKaart(cards, { ...opts, weights: gewichten(cards, p, learned, maxNiveau(comfort, new Date(), sp)) });
   if (!card) { alert("Geen kaart gevonden. Probeer meer tijd of een andere soort."); return route(); }
   showCard(card, { ctx, skip, mee, relaxed });
 }
 
-function showCard(c, { ctx, skip, mee, relaxed }) {
+function showCard(c, { ctx, skip, mee, relaxed, uitdaging = null }) {
   const st = STYLE[c.cat]; const ci = catInfo(c.cat);
   const lft = c.lftMin != null ? `${c.lftMin}-${c.lftMax} jaar` : "alle leeftijden";
   shell(`<div class="stage"><div class="flip" id="flip" data-icoon="${st.icoon}">
@@ -119,6 +135,7 @@ function showCard(c, { ctx, skip, mee, relaxed }) {
       <div class="face frontf"><div class="hd" style="background:${st.kleur}"><small>${st.icoon} ${esc(ci.naam)}${c.nr < 1000 ? ` · #${c.nr}` : ""}</small><h2>${esc(c.titel)}</h2></div>
         <div class="bd">${esc(c.opdracht)}</div>
         <div class="chips">${[`${c.min ?? "?"} min`, lft, "nodig: " + c.nodig].map((t) => `<span class="chip" style="color:${st.kleur};border-color:${st.kleur}55">${esc(t)}</span>`).join("")}</div></div></div></div>
+    ${uitdaging ? `<div class="panel hint">⚡ Uitdaging: deze kaart is anders dan jullie gewend zijn. Past hij niet? Tik op Andere kaart.</div>` : ""}
     ${relaxed === "jongste" ? `<div class="panel hint">De leeftijden liggen ver uit elkaar. Deze kaart past bij de jongste: laat de oudste helpen of voorlezen.</div>`
       : relaxed ? `<div class="panel hint">Niets paste precies, dus deze kaart is ruimer gekozen.</div>` : ""}
     <div id="acts" style="visibility:hidden"><button class="btn" id="klaar" style="background:${st.kleur}">Gedaan, hoe was het?</button>
@@ -127,10 +144,10 @@ function showCard(c, { ctx, skip, mee, relaxed }) {
   maakKaart($("#flip"), { onOpen: () => ($("#acts").style.visibility = "visible") });
   $("#home").onclick = route;
   $("#next").onclick = () => trek(ctx, [...skip, c.nr]);
-  $("#klaar").onclick = () => screenFeedback(c, mee);
+  $("#klaar").onclick = () => screenFeedback(c, mee, uitdaging);
 }
 
-function screenFeedback(c, mee) {
+function screenFeedback(c, mee, uitdaging = null) {
   const fb = { scores: {}, rustig: null, nooit: false };
   const render = () => {
     shell(`${mee.map((k) => `<div class="panel"><b>Wat vond ${esc(k.naam)}?</b><div class="opts">${SCORES.map(([v, e, l]) =>
@@ -148,11 +165,84 @@ function screenFeedback(c, mee) {
     $("#ok").onclick = () => eenmalig(async () => {
       await DB.put("logs", { nr: c.nr, cat: c.cat, titel: c.titel, kids: mee.map((k) => k.id), scores: fb.scores, rustig: fb.rustig, notitie: (fb.notitie || "").trim(), datum: new Date().toISOString() });
       await kvSet("learned", verwerkFeedback(await getLearned(), c, fb));
+      if (uitdaging) { const s = Object.values(fb.scores); const gem = s.length ? s.reduce((a, b) => a + b, 0) / s.length : 0;
+        await setComfort(verwerkUitdaging(uitdagingGetrokken(await getComfort()), uitdaging, gem >= 1 && fb.rustig !== false, new Date(), standaardPlafond(await getProfiel()))); }
       shell(`<div class="center"><div style="font-size:54px">🌙</div><p>Opgeslagen. Welterusten!</p></div><button class="btn gold" id="ok2">Klaar</button>`, { title: "Welterusten", sub: c.titel, nav: false });
       $("#ok2").onclick = () => { tab = "vanavond"; route(); };
     });
   };
   render();
+}
+
+// ---------- comfortzone ----------
+const NIV_ANTW = [["ja", "✅ Ja"], ["later", "🤔 Misschien later"], ["nee", "❌ Liever niet"]];
+const miniKaart = (c, extra = "") => { const st = STYLE[c.cat] || STYLE.E;
+  return `<div class="panel" style="border-left:6px solid ${st.kleur}"><small class="d">${st.icoon} ${esc(catInfo(c.cat)?.naam || "")} · ${c.lftMin}-${c.lftMax} jaar</small><br><b>${esc(c.titel)}</b>
+    <p style="margin:6px 0">${esc(c.opdracht)}</p>${extra}</div>`; };
+const lftsVan = (p) => kids(p).map((k) => k.lft);
+
+/** Grens-check voor de ouder: voorbeeldkaarten per niveau die bij de leeftijden passen. */
+async function screenGrens() {
+  const p = await getProfiel(); if (!p) return route();
+  const cards = await allCards(); const lf = lftsVan(p);
+  const vb = kiesVoorbeelden(cards, niveauVan, { weights: gewichten(cards, p, {}), filter: (c) => !lf.length || lf.some((l) => l >= c.lftMin && l <= c.lftMax) });
+  const antw = { 1: "ja" };
+  const render = () => {
+    shell(`<div class="panel"><b>Wat past bij jullie avond?</b><p class="hint" style="margin:6px 0">Hier zie je voorbeelden: heel rustig en wat drukker of anders.
+      <b>Dit hoeven jullie niet te doen.</b> Zo weet Slaap wat bij jullie past. De eerste week krijgen jullie hoe dan ook rustige kaarten.</p></div>
+      ${vb.map((c, i) => (!c ? "" : i === 0 ? miniKaart(c, `<div class="hint">🌱 Rustig: zo zien de eerste kaarten eruit.</div>`) : miniKaart(c, `<b style="display:block;margin-top:8px">Zou dit bij jullie passen?</b><div class="opts">${NIV_ANTW.map(([v, l]) =>
+        `<button data-n="${i + 1}" data-a="${v}" class="${antw[i + 1] === v ? "on" : ""}">${l}</button>`).join("")}</div>`))).join("")}
+      <button class="btn gold" id="ok">Klaar</button><button class="btn ghost" id="later">Nu niet, later vragen</button>`, { title: "Grens-check", sub: "voor de ouder, 1 minuut", nav: false });
+    $$("[data-n]").forEach((b) => (b.onclick = () => { const y = scrollY; antw[b.dataset.n] = b.dataset.a; render(); scrollTo(0, y); }));
+    $("#ok").onclick = () => eenmalig(async () => {
+      if (vb.some((c, i) => c && i > 0 && !antw[i + 1])) return alert("Kies bij elk voorbeeld een antwoord.");
+      for (const n of [2, 3]) antw[n] ??= "nee";
+      await setComfort(verwerkGrens(await getComfort(), antw)); tab = "vanavond"; route();
+    });
+    $("#later").onclick = () => eenmalig(async () => { await setComfort(grensUitstellen(await getComfort())); tab = "vanavond"; route(); });
+  };
+  render();
+}
+
+/** "Niet ons ding": drie kaarten uit andere soorten. De gekozen soort komt vaker. */
+async function screenAlternatieven() {
+  const [p, cards, logs, comfort] = [await getProfiel(), await allCards(), await DB.all("logs"), await getComfort()];
+  const lf = lftsVan(p);
+  const pas = cards.filter((c) => c.cat !== "E" && (!lf.length || lf.some((l) => l >= c.lftMin && l <= c.lftMax)));
+  const alt = kiesAlternatieven(pas, niveauVan, (c) => c.cat, { weights: gewichten(cards, p, await getLearned()), vermijd: logs.map((l) => l.cat), max: maxNiveau(comfort, new Date(), standaardPlafond(p)) });
+  shell(`<div class="panel"><b>Dan iets anders</b><p class="hint" style="margin:6px 0">Welke spreekt jullie aan? Die soort komt daarna vaker.</p></div>
+    ${alt.map((c, i) => miniKaart(c, `<button class="btn ghost" data-alt="${i}" style="margin-top:8px">Meer zoals deze</button>`)).join("")}
+    <button class="btn ghost" id="terug">Geen van deze</button>`, { title: "Andere soort", sub: "kies wat past", nav: false });
+  $$("[data-alt]").forEach((b) => (b.onclick = () => eenmalig(async () => {
+    const c = alt[+b.dataset.alt]; const L = await getLearned(); const t = `cat:${c.cat}`;
+    await kvSet("learned", { ...L, tag: { ...(L.tag || {}), [t]: Math.min(3, Math.round((L.tag?.[t] ?? 1) * 1.3 * 1000) / 1000) } });
+    tab = "vanavond"; route();
+  })));
+  $("#terug").onclick = route;
+}
+
+async function comfortPanels(p) {
+  const [c, logs] = [await getComfort(), await DB.all("logs")]; const sp = standaardPlafond(p);
+  if (grensNodig(c)) return `<div class="panel" style="border-left:6px solid var(--gold)"><b>Grens-check (1 minuut)</b>
+    <p class="hint" style="margin:6px 0">Bekijk een paar voorbeeldkaarten en zeg wat bij jullie avond past.</p><button class="btn ghost" id="c-grens">Doe de grens-check</button></div>`;
+  if (checkNodig(c, logs.length)) return `<div class="panel" style="border-left:6px solid var(--gold)"><b>Past dit bij jullie?</b>
+    <p class="hint" style="margin:6px 0">Jullie deden ${logs.length} kaarten. Hoe bevalt het tot nu toe?</p>
+    <div class="opts"><button data-chk="ja">👍 Ja, ga zo door</button><button data-chk="makkelijk">🚀 Mag wat meer</button><button data-chk="niet">🙅 Niet ons ding</button></div></div>`;
+  if (uitdagingMogelijk(c, new Date(), sp)) return `<div class="panel" style="border-left:6px solid var(--gold)"><b>Zin in iets anders?</b>
+    <p class="hint" style="margin:6px 0">De volgende kaart mag wat drukker of anders zijn dan jullie gewend zijn. Bevalt hij en slapen ze daarna goed, dan komen zulke kaarten vaker.</p>
+    <div class="opts"><button data-uit="1">⚡ Ja, probeer maar</button><button data-uit="0">Nu even niet</button></div></div>`;
+  if (c.uitdagingOpen) return `<div class="panel hint">⚡ De volgende kaart is een uitdaging.</div>`;
+  if (inComfortWeek(c)) { const d = Math.max(1, Math.ceil(COMFORT_DAGEN - (Date.now() - new Date(c.start)) / 864e5));
+    return `<div class="panel hint">🌱 Jullie eerste week: rustige kaarten. Over ${d} dag${d === 1 ? "" : "en"} komt er meer bij.</div>`; }
+  return "";
+}
+function bindComfort() {
+  if ($("#c-grens")) $("#c-grens").onclick = screenGrens;
+  $$("[data-chk]").forEach((b) => (b.onclick = () => eenmalig(async () => {
+    await setComfort(verwerkCheck(await getComfort(), b.dataset.chk));
+    b.dataset.chk === "niet" ? screenAlternatieven() : route();
+  })));
+  $$("[data-uit]").forEach((b) => (b.onclick = () => eenmalig(async () => { await setComfort(antwoordAanbod(await getComfort(), b.dataset.uit === "1")); route(); })));
 }
 
 // ---------- uitleg en herinneringen ----------
@@ -207,6 +297,7 @@ async function screenMeer() {
       ${custom.map((c) => `<div class="log" style="margin-top:10px"><div class="dot" style="background:#B08D2E22">💛</div><div><b>${esc(c.titel)}</b><div class="d">${c.lftMin}-${c.lftMax} jaar</div></div>
         <button class="btn ghost small delta" data-delc="${c.nr}">✕</button></div>`).join("")}</div>
     <button class="btn ghost" id="vragen">Vragen opnieuw beantwoorden</button>
+    <button class="btn ghost" id="grens">Grens-check opnieuw doen</button>
     <div class="panel"><b>Back-up</b><div class="hint">Alles staat alleen op dit apparaat.</div>
       <button class="btn ghost" id="exp">⬇️ Back-up downloaden</button>
       <label class="btn ghost" style="text-align:center">⬆️ Back-up terugzetten<input id="imp" type="file" accept="application/json" hidden></label></div>
@@ -221,13 +312,14 @@ async function screenMeer() {
   $$("[data-delc]").forEach((b) => (b.onclick = async () => { if (confirm("Verwijderen?")) { await DB.del("custom", +b.dataset.delc); route(); } }));
   koppelTaalKeuze(); $("#uitleg").onclick = screenUitleg;
   $("#vragen").onclick = async () => screenVraag({}, (await getProfiel())?.kinderen || []);
+  $("#grens").onclick = screenGrens;
   $("#exp").onclick = exportBackup;
   $("#imp").onchange = (e) => importBackup(e.target.files[0]);
   $("#reset").onclick = async () => { if (confirm("Alles wat de app geleerd heeft wissen? Het logboek blijft.")) { await kvSet("learned", {}); route(); } };
 }
 
 async function exportBackup() {
-  const data = { app: "slaap", versie: 1, datum: new Date().toISOString(), logs: await DB.all("logs"), custom: await DB.all("custom"), profiel: await getProfiel(), learned: await getLearned() };
+  const data = { app: "slaap", versie: 1, datum: new Date().toISOString(), logs: await DB.all("logs"), custom: await DB.all("custom"), profiel: await getProfiel(), learned: await getLearned(), comfort: await kvGet("comfort", null) };
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
   a.download = `slaap-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
@@ -241,7 +333,7 @@ async function importBackup(file) {
     await DB.clear("logs"); await DB.clear("custom");
     for (const l of data.logs) await DB.put("logs", l);
     for (const c of data.custom) await DB.put("custom", c);
-    for (const k of ["profiel", "learned"]) if (data[k] != null) await kvSet(k, data[k]);
+    for (const k of ["profiel", "learned", "comfort"]) if (data[k] != null) await kvSet(k, data[k]);
     alert("Back-up teruggezet."); route();
   } catch (e) { alert("Terugzetten mislukt: " + e.message); }
 }

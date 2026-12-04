@@ -22,6 +22,11 @@ export const UITLEG = [
     <li>💛 <b>Eigen kaarten</b>: die voeg je zelf toe via Meer.</li></ul>` },
   { titel: "Meerdere kinderen", html: `<p>Een kaart past altijd bij <b>alle</b> kinderen die meedoen. Liggen de leeftijden ver uit elkaar, bijvoorbeeld 3 en 12, dan krijg je een kaart voor de jongste. De oudste mag dan helpen of voorlezen.</p>
     <p>Elk kind geeft zijn eigen smiley. Onder <b>Kinderen</b> zie je per kind de favorieten en welke soort het beste werkt.</p>` },
+  { titel: "Rustig beginnen", html: `<ul>
+    <li><b>Eerste week:</b> alleen heel rustige kaarten. Drukkere of andere kaarten komen daarna.</li>
+    <li><b>Grens-check:</b> jij als ouder ziet een paar voorbeeldkaarten en zegt wat bij jullie avond past. Opnieuw doen kan via Meer.</li>
+    <li>Na 3 kaarten vraagt Slaap of het bij jullie past. Mag het wat meer? Dan komt er eerder meer bij. Niet jullie ding? Dan kies je een andere soort.</li>
+    <li><b>Uitdaging:</b> af en toe vraagt Slaap of jullie iets anders willen proberen. Vonden de kinderen het leuk en sliepen ze goed, dan komen zulke kaarten vaker.</li></ul>` },
   { titel: "Hoe de app leert", html: `<ul>
     <li>😍 en 🙂 maken een kaart en vergelijkbare kaarten vaker. 😐 en 🙁 maken ze zeldzamer.</li>
     <li>"Rustig in slaap gevallen" telt ook mee.</li>

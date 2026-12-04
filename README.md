@@ -13,6 +13,9 @@
 
 Soorten: 📖 Verhalen · 💬 Praten · 🌙 Rust · 🎨 Creatief · 🎲 Stille spelletjes · 🤗 Knuffel, plus 💛 eigen kaarten. De volledige uitleg staat in de app (Meer → Uitleg) en in `uitleg.js`.
 
+## Rustig beginnen
+`kern/comfort.js` met `niveauVan` in `engine.js` (niveau 1 rustig, 2 wat drukker of anders). Eerste week alleen niveau 1; grens-check voor de ouder met voorbeeldkaarten passend bij de leeftijden; na 3 kaarten "Past dit bij jullie?"; daarna af en toe een uitdaging die het plafond verhoogt als de kinderen het leuk vonden en goed sliepen.
+
 ## Kaarten
 259 kaarten, gebaseerd op onderzoek naar slaaprituelen en ontspanning bij kinderen (zie [ONDERZOEK.md](ONDERZOEK.md)). De tests bewaken de dekking:
 - elke leeftijd van 2 t/m 14 jaar heeft minstens 50 kaarten (2 jaar: 57, 8 jaar: 186);
