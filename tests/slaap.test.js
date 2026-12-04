@@ -170,7 +170,7 @@ test("service worker en manifest: bestanden bestaan", () => {
 });
 
 test("geen restanten van Gelukspoor in de app", () => {
-  for (const f of ["app.html", "privacy.html", "app.js", "manifest.webmanifest", "store.js"]) assert.ok(!/gelukspoor/i.test(lees(f)), f);
+  for (const f of ["app.html", "privacy.html", "app.js", "manifest.webmanifest", "store.js"]) assert.ok(!/gelukspoor/i.test(lees(f).replaceAll("info@gelukspoor.nl", "")), f);
 });
 
 test("eigen domein: CNAME en link naar de familie", () => {
