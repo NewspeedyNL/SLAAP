@@ -99,7 +99,7 @@ export const UI = {
   "Trek een kaart": "Draw a card", "Uitleg lezen": "Read the guide", "Vanavond": "Tonight", "Verhalen": "Stories", "Verras ons": "Surprise us", "Verwijderen?": "Delete?",
   "Vonk en Slaap horen bij": "Vonk and Slaap belong to", "Voorlezen uit een boek": "Reading aloud from a book",
   "Vraag {} van {}": "Question {} of {}", "Vraag": "Question", "Vragen opnieuw beantwoorden": "Answer the questions again",
-  "Vragen? Neem contact op via de GitHub-pagina van dit project.": "Questions? Get in touch via this project's GitHub page.",
+  "Vragen? Mail naar": "Questions? Email", "Mail ons": "Email us",
   "Vul een geboortemaand in.": "Fill in a birth month.", "Vul een naam in.": "Fill in a name.",
   "Vul je kinderen in met naam en geboortemaand. De app rekent de leeftijd zelf uit, ook volgend jaar.": "Fill in your children with name and birth month. The app works out the age itself, next year too.",
   "Vul titel en opdracht in.": "Fill in title and task.", "Waar hebben jullie zin in?": "What do you feel like?", "Wat is Slaap?": "What is Slaap?",
