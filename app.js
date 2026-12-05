@@ -1,3 +1,4 @@
+import { tel } from "./kern/teller.js";
 import { taalKeuzeHtml, koppelTaalKeuze } from "./kern/i18n.js";
 import { esc, lokaalHtml } from "./kern/util.js";
 import { CATS, CARDS } from "./cards.js";
@@ -71,7 +72,7 @@ function screenKinderen(lijst, nieuw = false) {
 
 function screenVraag(a, lijst, hist = []) {
   const q = volgende(a);
-  if (!q) return eenmalig(async () => { await kvSet("profiel", maakProfiel(a, lijst)); tab = "vanavond"; grensNodig(await getComfort()) ? screenGrens() : route(); });
+  if (!q) return eenmalig(async () => { await kvSet("profiel", maakProfiel(a, lijst)); tel("vragenlijst-klaar"); tab = "vanavond"; grensNodig(await getComfort()) ? screenGrens() : route(); });
   const v = voortgang(a); const sel = new Set();
   shell(`<div class="panel"><div class="hint">Vraag ${v.klaar + 1} van ${v.totaal}</div><b>${esc(q.t)}</b>
     <div class="opts" style="flex-direction:column">${q.o.map(([val, l]) => `<button data-v='${JSON.stringify(val)}'>${esc(l)}</button>`).join("")}</div>
@@ -163,7 +164,7 @@ function screenFeedback(c, mee, uitdaging = null) {
     $("#nooit").onclick = () => { fb.nooit = !fb.nooit; render(); };
     $("#terug").onclick = route;
     $("#ok").onclick = () => eenmalig(async () => {
-      await DB.put("logs", { nr: c.nr, cat: c.cat, titel: c.titel, kids: mee.map((k) => k.id), scores: fb.scores, rustig: fb.rustig, notitie: (fb.notitie || "").trim(), datum: new Date().toISOString() });
+      tel("kaart-klaar"); await DB.put("logs", { nr: c.nr, cat: c.cat, titel: c.titel, kids: mee.map((k) => k.id), scores: fb.scores, rustig: fb.rustig, notitie: (fb.notitie || "").trim(), datum: new Date().toISOString() });
       await kvSet("learned", verwerkFeedback(await getLearned(), c, fb));
       if (uitdaging) { const s = Object.values(fb.scores); const gem = s.length ? s.reduce((a, b) => a + b, 0) / s.length : 0;
         await setComfort(verwerkUitdaging(uitdagingGetrokken(await getComfort()), uitdaging, gem >= 1 && fb.rustig !== false, new Date(), standaardPlafond(await getProfiel()))); }
