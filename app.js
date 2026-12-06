@@ -1,4 +1,5 @@
 import { tel } from "./kern/teller.js";
+import { doneerHtml } from "./kern/doneer.js";
 import { taalKeuzeHtml, koppelTaalKeuze } from "./kern/i18n.js";
 import { esc, lokaalHtml } from "./kern/util.js";
 import { CATS, CARDS } from "./cards.js";
@@ -302,7 +303,8 @@ async function screenMeer() {
     <div class="panel"><b>Back-up</b><div class="hint">Alles staat alleen op dit apparaat.</div>
       <button class="btn ghost" id="exp">⬇️ Back-up downloaden</button>
       <label class="btn ghost" style="text-align:center">⬆️ Back-up terugzetten<input id="imp" type="file" accept="application/json" hidden></label></div>
-    <button class="btn ghost" id="reset" style="color:#C62828">Geleerde voorkeuren wissen</button>`, { title: "Meer", sub: "eigen kaarten en back-up" });
+    <button class="btn ghost" id="reset" style="color:#C62828">Geleerde voorkeuren wissen</button>
+    ${doneerHtml((await DB.all("logs")).length)}`, { title: "Meer", sub: "eigen kaarten en back-up" });
   $("#add").onclick = async () => {
     const t = $("#t").value.trim(), o = $("#o").value.trim(), lv = +$("#lv").value, lt = +$("#lt").value, mi = +$("#mi").value;
     if (!t || !o) return alert("Vul titel en opdracht in.");

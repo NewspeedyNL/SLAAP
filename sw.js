@@ -1,5 +1,5 @@
-const CACHE = "slaap-08e3368b57";
-const FILES = ["./", "index.html", "app.html", "app.js", "kern/kaart.js", "kern/kaart.css", "kern/basis.css", "kern/store.js", "kern/util.js", "kern/teller.js", "kern/comfort.js", "kern/i18n.js", "kern/taal-en.js", "taal/start.js", "taal/en.js", "taal/en-kaarten.js", "store.js", "logic.js", "uitleg.js", "cards.js", "engine.js", "vragenlijst.js", "privacy.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/logo.svg", "icons/apple-touch-icon.png"];
+const CACHE = "slaap-72e2939c09";
+const FILES = ["./", "index.html", "app.html", "app.js", "kern/kaart.js", "kern/kaart.css", "kern/basis.css", "kern/store.js", "kern/util.js", "kern/teller.js", "kern/doneer.js", "kern/comfort.js", "kern/i18n.js", "kern/taal-en.js", "taal/start.js", "taal/en.js", "taal/en-kaarten.js", "store.js", "logic.js", "uitleg.js", "cards.js", "engine.js", "vragenlijst.js", "privacy.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/logo.svg", "icons/apple-touch-icon.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
